@@ -12,13 +12,21 @@
     --line:rgba(245,197,66,.35); --danger:#ff5d73; --ok:#51e6a8;
   }
   body{ font-family:"Segoe UI", system-ui, -apple-system, sans-serif; background:linear-gradient(160deg,var(--bg),var(--bg2) 60%,#1c0d3a); color:var(--text); min-height:100vh; }
-  header{ display:flex; align-items:center; gap:14px; padding:16px 24px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
-  .logo{ width:46px; height:46px; border-radius:12px; background:linear-gradient(145deg,#4b2386,#2b1550); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800; color:var(--gold); }
-  header h1{ font-size:22px; color:var(--gold2); }
-  header p{ font-size:13px; color:var(--muted); margin-top:2px; }
-  .badge{ margin-left:auto; font-size:12px; border:1px solid var(--line); color:var(--gold2); padding:6px 12px; border-radius:999px; }
-  main{ display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:18px; padding:18px 24px 30px; max-width:1720px; margin:0 auto; }
-  @media (max-width:1100px){ main{ grid-template-columns:1fr; } }
+  header{ display:flex; align-items:center; gap:12px; padding:10px 24px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .logo{ width:38px; height:38px; border-radius:10px; background:linear-gradient(145deg,#4b2386,#2b1550); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; font-size:21px; font-weight:800; color:var(--gold); }
+  header h1{ font-size:19px; color:var(--gold2); }
+  .badge{ margin-left:auto; font-size:11px; border:1px solid var(--line); color:var(--gold2); padding:5px 10px; border-radius:999px; }
+  /* ===== Thanh điều khiển trên cùng ===== */
+  #topbar{ position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 24px; background:rgba(23,11,49,.96); border-bottom:1px solid var(--gold); box-shadow:0 6px 22px rgba(0,0,0,.45); }
+  #topbar .btn{ width:auto; }
+  #btnRecord{ font-size:17px; padding:12px 26px; border-radius:12px; }
+  #timer{ font-size:26px; font-weight:800; color:var(--gold2); letter-spacing:2px; font-variant-numeric:tabular-nums; min-width:86px; text-align:center; }
+  #srcStatus{ font-size:13px; color:var(--muted); margin-left:auto; line-height:1.45; }
+  #srcStatus .ok{ color:var(--ok); font-weight:700; }
+  #srcStatus .no{ color:#ffb3c0; }
+  .warnbar{ margin:12px 24px 0; background:rgba(245,197,66,.12); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:13px; color:#ffe9ad; max-width:1672px; margin-left:auto; margin-right:auto; }
+  main{ display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:16px; padding:14px 24px 26px; max-width:1720px; margin:0 auto; }
+  @media (max-width:1100px){ main{ grid-template-columns:1fr; } #srcStatus{ margin-left:0; } }
   .stage-wrap{ position:relative; width:100%; aspect-ratio:16/9; background:#0a0518; border:2px solid var(--line); border-radius:16px; overflow:hidden; }
   canvas#stage{ width:100%; height:100%; display:block; }
   /* ===== Teleprompter: lớp phủ DOM, KHÔNG vẽ lên canvas nên không lọt vào video ===== */
@@ -31,159 +39,150 @@
   #recBadge{ position:absolute; top:12px; left:12px; z-index:6; display:none; align-items:center; gap:8px; background:rgba(15,5,35,.85); border:1px solid var(--danger); color:#fff; font-size:14px; font-weight:700; padding:6px 12px; border-radius:999px; }
   #recBadge .blink{ width:10px; height:10px; border-radius:50%; background:var(--danger); animation:blink 1s infinite; }
   @keyframes blink{ 50%{ opacity:.15; } }
-  .stage-note{ margin-top:10px; font-size:13px; color:var(--muted); line-height:1.55; }
-  .stage-note b{ color:var(--gold2); }
-  aside{ display:flex; flex-direction:column; gap:14px; }
-  .card{ background:linear-gradient(165deg,var(--panel),var(--panel2)); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
-  .card h2{ font-size:15px; color:var(--gold2); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
-  .card h2 .num{ background:var(--gold); color:#2b1550; width:22px; height:22px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; }
-  .btn{ appearance:none; border:1px solid var(--line); background:#3d1f70; color:var(--text); font-size:14px; font-weight:600; padding:10px 14px; border-radius:10px; cursor:pointer; width:100%; transition:.15s; }
+  aside{ display:flex; flex-direction:column; gap:12px; }
+  .card{ background:linear-gradient(165deg,var(--panel),var(--panel2)); border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
+  .card h2{ font-size:15px; color:var(--gold2); display:flex; align-items:center; gap:8px; }
+  details.card summary{ font-size:15px; color:var(--gold2); font-weight:700; cursor:pointer; list-style:none; display:flex; align-items:center; gap:8px; }
+  details.card summary::-webkit-details-marker{ display:none; }
+  details.card summary::after{ content:'▾'; margin-left:auto; color:var(--muted); }
+  details.card .body{ margin-top:10px; }
+  .btn{ appearance:none; border:1px solid var(--line); background:#3d1f70; color:var(--text); font-size:14px; font-weight:600; padding:10px 14px; border-radius:10px; cursor:pointer; transition:.15s; }
   .btn:hover{ background:#4b2386; }
   .btn:disabled{ opacity:.45; cursor:not-allowed; }
   .btn.gold{ background:linear-gradient(145deg,var(--gold),#d9a521); color:#2b1550; border-color:var(--gold); }
   .btn.gold:hover{ filter:brightness(1.07); }
   .btn.danger{ background:#5c1530; border-color:var(--danger); color:#ffd7dd; }
-  .btn.small{ width:auto; padding:7px 12px; font-size:13px; }
-  .row{ display:flex; gap:8px; }
+  .btn.small{ padding:7px 12px; font-size:13px; }
+  .btn.full{ width:100%; }
+  .row{ display:flex; gap:8px; flex-wrap:wrap; }
   .row .btn{ flex:1; }
-  .status{ font-size:13px; margin-top:8px; color:var(--muted); line-height:1.5; }
-  .status .ok{ color:var(--ok); font-weight:700; }
-  .status .no{ color:#ffb3c0; }
-  .warn{ background:rgba(245,197,66,.12); border:1px solid var(--line); border-radius:10px; padding:9px 11px; font-size:13px; line-height:1.55; color:#ffe9ad; margin-top:10px; }
-  textarea#script{ width:100%; min-height:110px; resize:vertical; background:#1c0d3a; border:1px solid var(--line); border-radius:10px; color:var(--text); padding:10px 12px; font-size:14px; line-height:1.55; font-family:inherit; }
+  .status{ font-size:12.5px; margin-top:8px; color:var(--muted); line-height:1.45; }
+  textarea#script{ width:100%; min-height:96px; resize:vertical; background:#1c0d3a; border:1px solid var(--line); border-radius:10px; color:var(--text); padding:10px 12px; font-size:14px; line-height:1.5; font-family:inherit; }
   textarea#script:focus{ outline:2px solid var(--gold); }
-  .ctl{ margin-top:10px; }
-  .ctl label{ display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:4px; }
+  .ctl{ margin-top:9px; }
+  .ctl label{ display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:3px; }
   .ctl label output{ color:var(--gold2); font-weight:700; }
-  input[type=range]{ width:100%; accent-color:var(--gold); height:22px; cursor:pointer; }
-  .toggle{ display:flex; align-items:center; gap:9px; font-size:14px; margin-top:10px; cursor:pointer; }
+  input[type=range]{ width:100%; accent-color:var(--gold); height:20px; cursor:pointer; }
+  .toggle{ display:flex; align-items:center; gap:9px; font-size:14px; margin-top:9px; cursor:pointer; }
   .toggle input{ width:18px; height:18px; accent-color:var(--gold); cursor:pointer; }
   select{ background:#1c0d3a; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px; font-size:14px; width:100%; }
-  #timer{ font-size:30px; font-weight:800; text-align:center; color:var(--gold2); letter-spacing:2px; margin:4px 0 10px; font-variant-numeric:tabular-nums; }
-  #results{ display:none; }
-  .result-item{ background:#1c0d3a; border:1px solid var(--line); border-radius:12px; padding:12px; margin-top:12px; }
-  .result-item h3{ font-size:15px; color:var(--gold2); margin-bottom:4px; }
-  .result-item p{ font-size:12.5px; color:var(--muted); margin-bottom:8px; line-height:1.5; }
+  #results{ display:none; margin-top:14px; }
+  .result-item{ background:#1c0d3a; border:1px solid var(--line); border-radius:12px; padding:12px; margin-top:10px; }
+  .result-item h3{ font-size:15px; color:var(--gold2); margin-bottom:6px; }
   .result-item video{ width:100%; border-radius:8px; background:#000; max-height:300px; }
-  .result-item .btn{ margin-top:9px; }
+  .result-item .btn{ margin-top:9px; width:100%; }
   #toast{ position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); background:#2b1550; border:1px solid var(--gold); color:var(--text); padding:11px 18px; border-radius:12px; font-size:14px; opacity:0; pointer-events:none; transition:.25s; z-index:50; max-width:88vw; text-align:center; box-shadow:0 10px 34px rgba(0,0,0,.5); }
   #toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
-  footer{ padding:0 24px 22px; color:var(--muted); font-size:12.5px; text-align:center; }
 </style>
 </head>
 <body>
 <header>
   <div class="logo">H</div>
-  <div>
-    <h1>HannahEdit V3 — Quay Màn Hình Giảng Bài</h1>
-    <p>Bản máy tính: quay màn hình + camera mặt cùng lúc, có máy nhắc chữ — chữ nhắc không lọt vào video.</p>
-  </div>
-  <div class="badge">BẢN THỬ V3 · CHỈ DÙNG TRÊN MÁY TÍNH (Chrome / Edge)</div>
+  <h1>HannahEdit V3 — Quay Màn Hình Giảng Bài</h1>
+  <div class="badge">BẢN THỬ V3 · MÁY TÍNH (Chrome / Edge)</div>
 </header>
+
+<div id="topbar">
+  <button class="btn gold" id="btnScreen">🖥️ Chọn màn hình</button>
+  <button class="btn gold" id="btnCam">📷 Bật camera</button>
+  <button class="btn gold" id="btnRecord" disabled>● Quay</button>
+  <button class="btn danger" id="btnStop" disabled>⏹ Dừng</button>
+  <div id="timer">00:00</div>
+  <p id="srcStatus">Màn hình: <span class="no">chưa chọn</span> · Camera: <span class="no">chưa bật</span></p>
+</div>
+
+<div class="warnbar">⚠️ Chọn đúng <b>một Cửa sổ</b> (slide / PowerPoint) — đừng chọn “Toàn bộ màn hình”, chữ nhắc sẽ lọt vào hình.</div>
 
 <main>
   <section>
     <div class="stage-wrap" id="stageWrap">
       <canvas id="stage" width="1920" height="1080"></canvas>
       <div id="prompter">
-        <div id="prompterHead"><span class="dot"></span> MÁY NHẮC CHỮ — chỉ chị nhìn thấy, không vào video <span style="margin-left:auto; font-weight:400; color:var(--muted);">(kéo để di chuyển)</span></div>
-        <div id="prompterText"><span class="hint">Dán kịch bản ở mục 2 bên phải, rồi bấm ▶ Chạy chữ.<br>Khung chữ này chỉ hiện trên màn hình xem trước — video xuất ra hoàn toàn không có chữ nhắc.</span></div>
+        <div id="prompterHead"><span class="dot"></span> NHẮC CHỮ — chỉ chị thấy, không vào video <span style="margin-left:auto; font-weight:400; color:var(--muted);">(kéo để di chuyển)</span></div>
+        <div id="prompterText"><span class="hint">Dán kịch bản ở panel bên phải, bấm ▶ Chạy chữ.</span></div>
       </div>
       <div id="recBadge"><span class="blink"></span> ĐANG QUAY&nbsp;<span id="recBadgeTime">00:00</span></div>
       <div id="countdown">3</div>
     </div>
-    <p class="stage-note">Khung xem trước này <b>chính là khung hình của “Video ghép chính”</b> khi xuất ra (trừ khung nhắc chữ luôn được loại bỏ). Màn hình chị chia sẻ sẽ phủ đầy khung, mặt chị nằm ở khung nhỏ góc dưới.</p>
 
     <div class="card" id="results">
       <h2>🎬 Video đã quay xong</h2>
       <div id="resultsList"></div>
-      <p class="status">Video được tạo ngay trên máy của chị, không tải lên máy chủ nào. Hãy bấm <b>Tải về</b> từng video để lưu lại — đóng trang là video sẽ mất.</p>
+      <p class="status">Bấm <b>Tải về</b> để lưu — đóng trang là video mất.</p>
     </div>
   </section>
 
   <aside>
-    <div class="card">
-      <h2><span class="num">1</span> Nguồn quay</h2>
-      <div class="row">
-        <button class="btn gold" id="btnScreen">🖥️ Chọn màn hình / cửa sổ</button>
-        <button class="btn gold" id="btnCam">📷 Bật camera mặt</button>
+    <details class="card" open>
+      <summary>📝 Kịch bản &amp; nhắc chữ</summary>
+      <div class="body">
+        <textarea id="script" placeholder="Dán kịch bản vào đây… (dán mới = thay toàn bộ cũ)"></textarea>
+        <div class="row" style="margin-top:8px;">
+          <button class="btn small" id="btnPaste">📋 Dán</button>
+          <button class="btn small" id="btnClearScript">🗑️ Xoá trắng</button>
+          <button class="btn small gold" id="btnPrompToggle">▶ Chạy chữ</button>
+        </div>
+        <div class="ctl">
+          <label>Tốc độ chữ <output id="oSpeed">60</output></label>
+          <input type="range" id="rSpeed" min="10" max="220" value="60">
+        </div>
+        <div class="ctl">
+          <label>Cỡ chữ <output id="oFont">26px</output></label>
+          <input type="range" id="rFont" min="16" max="54" value="26">
+        </div>
+        <div class="ctl">
+          <label>Độ đậm nền chữ <output id="oOpacity">78%</output></label>
+          <input type="range" id="rOpacity" min="25" max="100" value="78">
+        </div>
       </div>
-      <div class="warn">⚠️ Khi cửa sổ chọn nguồn hiện ra, hãy chọn đúng <b>một Cửa sổ</b> (ví dụ cửa sổ PowerPoint / slide bài giảng), <b>đừng chọn “Toàn bộ màn hình”</b> — nếu chọn toàn bộ màn hình, khung nhắc chữ của app có thể bị lọt vào hình.</div>
-      <p class="status" id="srcStatus">
-        Màn hình: <span class="no">chưa chọn</span><br>
-        Camera mặt: <span class="no">chưa bật</span>
-      </p>
-    </div>
+    </details>
 
-    <div class="card">
-      <h2><span class="num">2</span> Kịch bản &amp; máy nhắc chữ</h2>
-      <textarea id="script" placeholder="Dán kịch bản của chị vào đây… (mỗi lần dán sẽ thay toàn bộ nội dung cũ)"></textarea>
-      <div class="row" style="margin-top:8px;">
-        <button class="btn small" id="btnPaste">📋 Dán từ bộ nhớ tạm</button>
-        <button class="btn small" id="btnClearScript">🗑️ Xoá trắng</button>
+    <details class="card" open>
+      <summary>🖼️ Khung mặt</summary>
+      <div class="body">
+        <div class="ctl" style="margin-top:0;">
+          <label>Kiểu khung</label>
+          <select id="selShape">
+            <option value="rect45" selected>Vuông 4:5 (đứng)</option>
+            <option value="circle">Tròn (avatar)</option>
+            <option value="square">Vuông 1:1</option>
+          </select>
+        </div>
+        <div class="ctl">
+          <label>Vị trí</label>
+          <select id="selCorner">
+            <option value="br" selected>Góc dưới — phải</option>
+            <option value="bl">Góc dưới — trái</option>
+          </select>
+        </div>
+        <div class="ctl">
+          <label>Cỡ khung mặt <output id="oPip">17%</output></label>
+          <input type="range" id="rPip" min="10" max="26" value="17">
+        </div>
       </div>
-      <div class="row" style="margin-top:10px;">
-        <button class="btn gold" id="btnPrompToggle">▶ Chạy chữ</button>
-      </div>
-      <div class="ctl">
-        <label>Tốc độ chạy chữ <output id="oSpeed">60</output></label>
-        <input type="range" id="rSpeed" min="10" max="220" value="60">
-      </div>
-      <div class="ctl">
-        <label>Cỡ chữ nhắc <output id="oFont">26px</output></label>
-        <input type="range" id="rFont" min="16" max="54" value="26">
-      </div>
-      <div class="ctl">
-        <label>Độ đậm nền khung chữ <output id="oOpacity">78%</output></label>
-        <input type="range" id="rOpacity" min="25" max="100" value="78">
-      </div>
-      <p class="status">Khi bấm Quay, chữ nhắc sẽ tự chạy. Chị nhìn vào khung chữ trên khung hình để đọc — mắt vẫn hướng vào màn hình nên rất tự nhiên.</p>
-    </div>
+    </details>
 
-    <div class="card">
-      <h2><span class="num">3</span> Làm đẹp cho khung mặt</h2>
-      <div class="ctl">
-        <label>Mịn da <output id="oSmooth">55</output></label>
-        <input type="range" id="rSmooth" min="0" max="100" value="55">
+    <details class="card">
+      <summary>✨ Làm đẹp khung mặt</summary>
+      <div class="body">
+        <div class="ctl">
+          <label>Mịn da <output id="oSmooth">55</output></label>
+          <input type="range" id="rSmooth" min="0" max="100" value="55">
+        </div>
+        <div class="ctl">
+          <label>Sáng da <output id="oBright">+8</output></label>
+          <input type="range" id="rBright" min="-20" max="40" value="8">
+        </div>
+        <div class="ctl">
+          <label>Dáng mặt · Thon ⟵ ⟶ Đầy <output id="oShape">Nguyên bản</output></label>
+          <input type="range" id="rShape" min="-50" max="50" value="0">
+        </div>
+        <label class="toggle"><input type="checkbox" id="chkDeYellow" checked> Khử ám vàng</label>
       </div>
-      <div class="ctl">
-        <label>Sáng da <output id="oBright">+8</output></label>
-        <input type="range" id="rBright" min="-20" max="40" value="8">
-      </div>
-      <div class="ctl">
-        <label>Dáng mặt · Thon ⟵ ⟶ Đầy <output id="oShape">Nguyên bản</output></label>
-        <input type="range" id="rShape" min="-50" max="50" value="0">
-      </div>
-      <label class="toggle"><input type="checkbox" id="chkDeYellow" checked> Khử ám vàng (da tươi, đều màu hơn)</label>
-      <p class="status">Làm đẹp chỉ áp cho khung mặt nhỏ, không ảnh hưởng hình màn hình. Mức mặc định là gói “Tự nhiên” giống bản V2 chị đã khen.</p>
-    </div>
-
-    <div class="card">
-      <h2><span class="num">4</span> Bố cục khung mặt</h2>
-      <div class="ctl" style="margin-top:0;">
-        <label>Vị trí khung mặt</label>
-        <select id="selCorner">
-          <option value="br" selected>Góc dưới — phải</option>
-          <option value="bl">Góc dưới — trái</option>
-        </select>
-      </div>
-      <div class="ctl">
-        <label>Cỡ khung mặt <output id="oPip">24%</output></label>
-        <input type="range" id="rPip" min="14" max="42" value="24">
-      </div>
-    </div>
-
-    <div class="card">
-      <h2><span class="num">5</span> Quay video</h2>
-      <div id="timer">00:00</div>
-      <button class="btn gold" id="btnRecord" disabled>⏺ Bắt đầu quay (đếm ngược 3 giây)</button>
-      <button class="btn danger" id="btnStop" disabled style="margin-top:8px;">⏹ Dừng quay &amp; xem video</button>
-      <p class="status">Mỗi lần quay sẽ cho ra <b>3 video</b>: video ghép chính, video màn hình riêng và video mặt riêng (định dạng WebM — mở tốt trên Chrome/Edge và tải lên YouTube được). Cần chọn đủ cả màn hình và camera mới quay được.</p>
-    </div>
+    </details>
   </aside>
 </main>
 
-<footer>HannahEdit V3 (bản thử) — chạy hoàn toàn trên máy tính của chị, không gửi hình ảnh/kịch bản đi đâu cả.</footer>
 <div id="toast"></div>
 
 <script>
@@ -194,7 +193,7 @@ const W = 1920, H = 1080;
 
 /* ---------- Trạng thái ---------- */
 let screenStream = null, camStream = null;
-let pipCorner = 'br', pipSizePct = 24;
+let pipCorner = 'br', pipSizePct = 17, pipShape = 'rect45';
 const beauty = { smooth: 55, bright: 8, deYellow: true, shape: 0 };
 let recording = false, countingDown = false;
 let audioCtx = null;
@@ -229,6 +228,15 @@ function roundRectPath(c, x, y, w, h, r) {
   c.arcTo(x, y, x + w, y, r);
   c.closePath();
 }
+function pipPath(c, x, y, w, h) {
+  if (pipShape === 'circle') {
+    c.beginPath();
+    c.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, Math.PI * 2);
+    c.closePath();
+  } else {
+    roundRectPath(c, x, y, w, h, pipShape === 'rect45' ? 28 : 26);
+  }
+}
 function drawCover(c, video, x, y, w, h) {
   const vw = video.videoWidth, vh = video.videoHeight;
   if (!vw || !vh) return;
@@ -250,17 +258,18 @@ function renderLoop() {
     ctx.textAlign = 'center';
     ctx.fillText('Chưa chọn màn hình', W / 2, H / 2 - 30);
     ctx.font = '400 32px "Segoe UI", sans-serif';
-    ctx.fillText('Bấm “Chọn màn hình / cửa sổ” ở mục 1 để bắt đầu', W / 2, H / 2 + 30);
+    ctx.fillText('Bấm “Chọn màn hình” ở thanh trên cùng', W / 2, H / 2 + 30);
     ctx.textAlign = 'left';
   }
 
   if (camStream && camVideo.readyState >= 2 && camVideo.videoWidth) {
-    const vw = camVideo.videoWidth, vh = camVideo.videoHeight;
+    /* Kích thước khung mặt theo kiểu đã chọn — pw là % bề ngang khung hình */
     const pw = Math.round(W * pipSizePct / 100);
-    const ph = Math.round(pw * vh / vw);
+    const ph = pipShape === 'rect45' ? Math.round(pw * 5 / 4) : pw;
     faceCanvas.width = pw; faceCanvas.height = ph;
     blurCanvas.width = pw; blurCanvas.height = ph;
 
+    /* Camera 16:9 được cắt giữa (cover) cho vừa đúng tỉ lệ khung — không kéo giãn */
     const brightF = 1 + beauty.bright / 100;
     fctx.filter = 'brightness(' + brightF + ') saturate(' + (beauty.deYellow ? 0.92 : 1.06) + ') contrast(1.03)';
     drawCover(fctx, camVideo, 0, 0, pw, ph);
@@ -280,20 +289,19 @@ function renderLoop() {
       fctx.fillRect(0, 0, pw, ph);
     }
 
-    const scaleX = 1 + (beauty.shape / 100) * 0.14;
-    const dw = pw * scaleX, dh = ph;
     const margin = 38;
-    const cx = pipCorner === 'br' ? W - margin - pw / 2 : margin + pw / 2;
-    const cy = H - margin - ph / 2;
-    const dx = cx - dw / 2, dy = cy - dh / 2;
+    const dx = pipCorner === 'br' ? W - margin - pw : margin;
+    const dy = H - margin - ph;
+    const scaleX = 1 + (beauty.shape / 100) * 0.14;
+    const dw = pw * scaleX;
 
     ctx.save();
-    roundRectPath(ctx, dx, dy, dw, dh, 30);
+    pipPath(ctx, dx, dy, pw, ph);
     ctx.clip();
-    ctx.drawImage(faceCanvas, dx, dy, dw, dh);
+    ctx.drawImage(faceCanvas, dx + (pw - dw) / 2, dy, dw, ph);
     ctx.restore();
     ctx.save();
-    roundRectPath(ctx, dx, dy, dw, dh, 30);
+    pipPath(ctx, dx, dy, pw, ph);
     ctx.lineWidth = 6; ctx.strokeStyle = '#f5c542'; ctx.stroke();
     ctx.restore();
   }
@@ -305,14 +313,14 @@ requestAnimationFrame(renderLoop);
 function updateSrcStatus() {
   const sOk = !!screenStream, cOk = !!camStream;
   $('srcStatus').innerHTML =
-    'Màn hình: ' + (sOk ? '<span class="ok">đã chọn ✓</span>' : '<span class="no">chưa chọn</span>') + '<br>' +
-    'Camera mặt: ' + (cOk ? '<span class="ok">đã bật ✓</span>' : '<span class="no">chưa bật</span>');
+    'Màn hình: ' + (sOk ? '<span class="ok">đã chọn ✓</span>' : '<span class="no">chưa chọn</span>') +
+    ' · Camera: ' + (cOk ? '<span class="ok">đã bật ✓</span>' : '<span class="no">chưa bật</span>');
   $('btnRecord').disabled = !(sOk && cOk) || recording || countingDown;
 }
 
 $('btnScreen').addEventListener('click', async () => {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
-    toast('Trình duyệt này không hỗ trợ quay màn hình. Chị mở app bằng Chrome hoặc Edge trên máy tính nhé.');
+    toast('Trình duyệt không hỗ trợ quay màn hình. Chị mở bằng Chrome hoặc Edge nhé.');
     return;
   }
   try {
@@ -328,25 +336,25 @@ $('btnScreen').addEventListener('click', async () => {
       screenStream = null;
       screenVideo.srcObject = null;
       updateSrcStatus();
-      toast('Chị đã dừng chia sẻ màn hình. Nếu đang quay, Jenny sẽ dừng quay và giữ lại video đã quay được.');
+      toast('Đã dừng chia sẻ màn hình. Nếu đang quay, Jenny dừng quay và giữ lại video.');
       if (recording) stopRecording();
     });
     updateSrcStatus();
     toast(stream.getAudioTracks().length
-      ? 'Đã chọn màn hình ✓ (có cả tiếng của máy tính)'
-      : 'Đã chọn màn hình ✓ (không có tiếng máy tính — vẫn có tiếng micro của chị)');
+      ? 'Đã chọn màn hình ✓ (có tiếng máy tính)'
+      : 'Đã chọn màn hình ✓');
   } catch (err) {
     if (err && err.name === 'NotAllowedError') {
-      toast('Chị chưa cấp quyền chia sẻ màn hình nên Jenny chưa quay được. Bấm lại nút “Chọn màn hình / cửa sổ” và chọn một cửa sổ nhé.');
+      toast('Chưa cấp quyền chia sẻ màn hình. Bấm lại nút “Chọn màn hình” và chọn một cửa sổ nhé.');
     } else {
-      toast('Chưa chọn được màn hình: ' + (err && err.message ? err.message : 'lỗi không rõ') + '. Chị thử lại bằng Chrome/Edge nhé.');
+      toast('Chưa chọn được màn hình: ' + (err && err.message ? err.message : 'lỗi không rõ'));
     }
   }
 });
 
 $('btnCam').addEventListener('click', async () => {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    toast('Trình duyệt này không hỗ trợ camera. Chị mở app bằng Chrome hoặc Edge trên máy tính nhé.');
+    toast('Trình duyệt không hỗ trợ camera. Chị mở bằng Chrome hoặc Edge nhé.');
     return;
   }
   try {
@@ -359,12 +367,12 @@ $('btnCam').addEventListener('click', async () => {
     camVideo.srcObject = stream;
     await camVideo.play().catch(() => {});
     updateSrcStatus();
-    toast('Đã bật camera mặt ✓ — kiểm tra khung mặt nhỏ ở góc dưới khung hình nhé chị.');
+    toast('Đã bật camera ✓');
   } catch (err) {
     if (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError')) {
-      toast('Chị chưa cấp quyền camera/micro. Chị bấm vào biểu tượng ổ khoá ở thanh địa chỉ của trình duyệt, cho phép Camera và Micro rồi bấm lại nút này nhé.');
+      toast('Chưa cấp quyền camera/micro. Bấm biểu tượng ổ khoá trên thanh địa chỉ, cho phép Camera + Micro rồi bấm lại nhé.');
     } else if (err && err.name === 'NotFoundError') {
-      toast('Không tìm thấy camera/micro trên máy. Chị kiểm tra lại webcam giúp Jenny nhé.');
+      toast('Không tìm thấy camera/micro trên máy.');
     } else {
       toast('Chưa bật được camera: ' + (err && err.message ? err.message : 'lỗi không rõ'));
     }
@@ -384,7 +392,7 @@ function syncPrompter(reset) {
   if (val.trim()) {
     prompText.textContent = val;
   } else {
-    prompText.innerHTML = '<span class="hint">Dán kịch bản ở mục 2 bên phải, rồi bấm ▶ Chạy chữ.<br>Khung chữ này chỉ hiện trên màn hình xem trước — video xuất ra hoàn toàn không có chữ nhắc.</span>';
+    prompText.innerHTML = '<span class="hint">Dán kịch bản ở panel bên phải, bấm ▶ Chạy chữ.</span>';
   }
   if (reset) prompText.scrollTop = 0;
 }
@@ -394,17 +402,17 @@ scriptEl.addEventListener('paste', e => {
   const t = (e.clipboardData || window.clipboardData).getData('text');
   scriptEl.value = t;
   syncPrompter(true);
-  toast('Đã dán kịch bản mới — nội dung cũ đã được thay toàn bộ.');
+  toast('Đã dán kịch bản mới (thay toàn bộ cũ).');
 });
 $('btnPaste').addEventListener('click', async () => {
   try {
     const t = await navigator.clipboard.readText();
-    if (!t) { toast('Bộ nhớ tạm đang trống, chưa có gì để dán.'); return; }
+    if (!t) { toast('Bộ nhớ tạm đang trống.'); return; }
     scriptEl.value = t;
     syncPrompter(true);
-    toast('Đã dán kịch bản mới — nội dung cũ đã được thay toàn bộ.');
+    toast('Đã dán kịch bản mới (thay toàn bộ cũ).');
   } catch (err) {
-    toast('Trình duyệt chưa cho đọc bộ nhớ tạm. Chị bấm vào ô kịch bản rồi nhấn Ctrl+V để dán nhé.');
+    toast('Trình duyệt chưa cho đọc bộ nhớ tạm. Bấm vào ô kịch bản rồi nhấn Ctrl+V nhé.');
     scriptEl.focus();
   }
 });
@@ -442,8 +450,8 @@ applyPrompOpacity();
   const head = $('prompterHead'), wrap = $('stageWrap');
   let drag = null;
   head.addEventListener('pointerdown', e => {
-    const r = prompterEl.getBoundingClientRect(), w = wrap.getBoundingClientRect();
-    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, w };
+    const r = prompterEl.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
     head.setPointerCapture(e.pointerId);
   });
   head.addEventListener('pointermove', e => {
@@ -460,7 +468,7 @@ applyPrompOpacity();
   head.addEventListener('pointerup', () => { drag = null; });
 })();
 
-/* ---------- Làm đẹp & bố cục ---------- */
+/* ---------- Làm đẹp & bố cục khung mặt ---------- */
 $('rSmooth').addEventListener('input', e => { beauty.smooth = +e.target.value; $('oSmooth').textContent = beauty.smooth; });
 $('rBright').addEventListener('input', e => { beauty.bright = +e.target.value; $('oBright').textContent = (beauty.bright >= 0 ? '+' : '') + beauty.bright; });
 $('rShape').addEventListener('input', e => {
@@ -468,6 +476,7 @@ $('rShape').addEventListener('input', e => {
   $('oShape').textContent = beauty.shape === 0 ? 'Nguyên bản' : (beauty.shape < 0 ? 'Thon ' + Math.abs(beauty.shape) : 'Đầy ' + beauty.shape);
 });
 $('chkDeYellow').addEventListener('change', e => { beauty.deYellow = e.target.checked; });
+$('selShape').addEventListener('change', e => { pipShape = e.target.value; });
 $('selCorner').addEventListener('change', e => { pipCorner = e.target.value; });
 $('rPip').addEventListener('input', e => { pipSizePct = +e.target.value; $('oPip').textContent = pipSizePct + '%'; });
 
@@ -514,7 +523,7 @@ function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 $('btnRecord').addEventListener('click', async () => {
   if (recording || countingDown) return;
-  if (!screenStream || !camStream) { toast('Chị chọn màn hình và bật camera mặt trước khi quay nhé.'); return; }
+  if (!screenStream || !camStream) { toast('Chọn màn hình và bật camera trước khi quay nhé.'); return; }
   syncPrompter(true);
   countingDown = true;
   updateSrcStatus();
@@ -535,7 +544,7 @@ function startRecording() {
     recorders.push(makeRecorder(screenStream, 'screen'));
     recorders.push(makeRecorder(camStream, 'cam'));
   } catch (err) {
-    toast('Chưa bắt đầu quay được: ' + (err && err.message ? err.message : 'trình duyệt không hỗ trợ ghi hình'));
+    toast('Chưa quay được: ' + (err && err.message ? err.message : 'trình duyệt không hỗ trợ ghi hình'));
     return;
   }
   recording = true;
@@ -550,7 +559,7 @@ function startRecording() {
     $('timer').textContent = t;
     $('recBadgeTime').textContent = t;
   }, 250);
-  toast('Đang quay! Chị giảng bài bình thường nhé — bấm “Dừng quay” khi xong.');
+  toast('Đang quay! Bấm “Dừng” khi xong.');
 }
 
 function stopRecording() {
@@ -572,9 +581,9 @@ function showResults() {
   const pad = n => String(n).padStart(2, '0');
   const ts = stamp.getFullYear() + pad(stamp.getMonth() + 1) + pad(stamp.getDate()) + '-' + pad(stamp.getHours()) + pad(stamp.getMinutes());
   const items = [
-    { key: 'comp', title: '🎬 Video ghép chính', desc: 'Màn hình + mặt chị ở góc dưới, kèm tiếng giảng — file này đăng YouTube / đưa vào bài giảng luôn.', file: 'hannahedit-v3-ghep-' + ts + '.webm' },
-    { key: 'screen', title: '🖥️ Video màn hình riêng', desc: 'Chỉ có hình màn hình chị thao tác (và tiếng máy tính nếu lúc chọn nguồn có tích chia sẻ âm thanh).', file: 'hannahedit-v3-manhinh-' + ts + '.webm' },
-    { key: 'cam', title: '📷 Video mặt riêng', desc: 'Chỉ có camera mặt + micro, chưa áp làm đẹp — để chị tự edit lại ở ngoài nếu cần.', file: 'hannahedit-v3-mat-' + ts + '.webm' }
+    { key: 'comp', title: '🎬 Video ghép chính', file: 'hannahedit-v3-ghep-' + ts + '.webm' },
+    { key: 'screen', title: '🖥️ Video màn hình riêng', file: 'hannahedit-v3-manhinh-' + ts + '.webm' },
+    { key: 'cam', title: '📷 Video mặt riêng', file: 'hannahedit-v3-mat-' + ts + '.webm' }
   ];
   const list = $('resultsList');
   list.innerHTML = '';
@@ -584,19 +593,18 @@ function showResults() {
     const url = URL.createObjectURL(blob);
     const div = document.createElement('div');
     div.className = 'result-item';
-    const h = document.createElement('h3'); h.textContent = it.title;
-    const p = document.createElement('p'); p.textContent = it.desc + ' (' + (blob.size / 1048576).toFixed(1) + ' MB)';
+    const h = document.createElement('h3'); h.textContent = it.title + ' (' + (blob.size / 1048576).toFixed(1) + ' MB)';
     const v = document.createElement('video'); v.controls = true; v.src = url;
     const a = document.createElement('a');
     a.className = 'btn gold'; a.style.display = 'block'; a.style.textAlign = 'center'; a.style.textDecoration = 'none';
-    a.href = url; a.download = it.file; a.textContent = '⬇ Tải về — ' + it.title.replace(/^\S+\s/, '');
-    div.appendChild(h); div.appendChild(p); div.appendChild(v); div.appendChild(a);
+    a.href = url; a.download = it.file; a.textContent = '⬇ Tải về';
+    div.appendChild(h); div.appendChild(v); div.appendChild(a);
     list.appendChild(div);
   });
   $('results').style.display = 'block';
   $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
   updateSrcStatus();
-  toast('Quay xong! Đã có đủ 3 video ở mục “Video đã quay xong” — chị xem và tải về nhé.');
+  toast('Quay xong! Đã có đủ 3 video bên dưới.');
 }
 
 updateSrcStatus();
